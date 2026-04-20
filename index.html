@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Nexura Insurance</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;color:#1a1a1a;background:#fff}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;border-bottom:1px solid #e5e7eb;background:#fff;position:sticky;top:0;z-index:100}
+.nav-logo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;color:#0C447C}
+.nav-logo span{width:32px;height:32px;background:#0C447C;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.nav-logo span svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.5}
+.nav-links{display:flex;gap:28px}
+.nav-links a{text-decoration:none;font-size:14px;color:#555;font-weight:500}
+.nav-btn{background:#0C447C;color:#fff;padding:10px 20px;border-radius:8px;border:none;font-size:14px;font-weight:500;cursor:pointer}
+.hero{background:linear-gradient(135deg,#0C447C 0%,#185FA5 55%,#378ADD 100%);padding:90px 40px 70px;text-align:center;color:#fff}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:12px;font-weight:500;padding:5px 14px;border-radius:20px;margin-bottom:24px}
+.hero h1{font-size:50px;font-weight:700;line-height:1.15;margin-bottom:18px}
+.hero h1 em{color:#B5D4F4;font-style:normal}
+.hero p{font-size:18px;color:rgba(255,255,255,0.82);max-width:540px;margin:0 auto 36px;line-height:1.65}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-w{background:#fff;color:#0C447C;padding:14px 28px;border-radius:8px;border:none;font-size:15px;font-weight:600;cursor:pointer}
+.btn-o{background:transparent;color:#fff;padding:14px 28px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.5);font-size:15px;font-weight:500;cursor:pointer}
+.stats{display:flex;justify-content:center;gap:0;background:#fff;border-bottom:1px solid #e5e7eb}
+.stat{text-align:center;padding:28px 48px;border-right:1px solid #e5e7eb}
+.stat:last-child{border-right:none}
+.stat-n{font-size:30px;font-weight:700;color:#0C447C}
+.stat-l{font-size:13px;color:#666;margin-top:3px}
+.sec{padding:64px 40px;max-width:1080px;margin:0 auto}
+.sec-tag{display:inline-block;background:#EBF4FF;color:#185FA5;font-size:12px;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.5px}
+.sec-title{font-size:34px;font-weight:700;color:#111;margin-bottom:8px}
+.sec-sub{font-size:16px;color:#666;max-width:500px;line-height:1.6;margin-bottom:36px}
+.journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.scard{background:#fff;border:1.5px solid #e5e7eb;border-radius:12px;padding:20px;cursor:pointer;transition:all 0.2s}
+.scard:hover{border-color:#378ADD;box-shadow:0 4px 16px rgba(24,95,165,0.1)}
+.scard.active{border-color:#0C447C;background:#F0F7FF}
+.scard-num{font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.scard-title{font-size:14px;font-weight:600;color:#111;margin-bottom:14px;line-height:1.35}
+.bar-bg{height:5px;background:#e5e7eb;border-radius:3px;margin-bottom:10px}
+.bar-fg{height:5px;border-radius:3px;background:#0C447C}
+.scard-foot{display:flex;justify-content:space-between;align-items:center}
+.scard-pct{font-size:14px;font-weight:700;color:#0C447C}
+.scard-ai{font-size:12px;color:#888}
+.ai-pill{display:inline-flex;align-items:center;gap:4px;background:#EBF4FF;color:#185FA5;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;margin-top:10px}
+.detail{background:#F8FAFC;border:1px solid #e5e7eb;border-radius:14px;padding:28px;margin-top:18px;display:none}
+.detail.open{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.vbox{background:linear-gradient(145deg,#0C447C,#185FA5);border-radius:10px;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.play{width:54px;height:54px;background:rgba(255,255,255,0.18);border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,0.4);cursor:pointer}
+.play svg{width:20px;height:20px;fill:#fff;margin-left:3px}
+.vtitle{font-size:15px;color:#fff;font-weight:600}
+.vsub{font-size:12px;color:rgba(255,255,255,0.7)}
+.dinfo h3{font-size:18px;font-weight:700;color:#111;margin-bottom:10px}
+.dinfo p{font-size:14px;color:#555;line-height:1.65;margin-bottom:16px}
+.flist{list-style:none}
+.flist li{font-size:13px;color:#555;padding:7px 0;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;gap:8px}
+.flist li::before{content:'';width:6px;height:6px;border-radius:50%;background:#0C447C;flex-shrink:0}
+.kpis{display:flex;gap:10px;margin-top:16px}
+.kpi{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:10px 14px;flex:1;text-align:center}
+.kpi-v{font-size:20px;font-weight:700;color:#0C447C}
+.kpi-l{font-size:11px;color:#888;margin-top:2px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.wcard{background:#fff;border:1.5px solid #e5e7eb;border-radius:12px;padding:24px}
+.wicon{width:42px;height:42px;background:#EBF4FF;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.wicon svg{width:20px;height:20px;stroke:#0C447C;fill:none;stroke-width:2}
+.wcard h3{font-size:16px;font-weight:700;color:#111;margin-bottom:8px}
+.wcard p{font-size:14px;color:#666;line-height:1.6}
+.cta-sec{background:linear-gradient(135deg,#0C447C,#185FA5);padding:64px 40px;text-align:center}
+.cta-sec h2{font-size:34px;font-weight:700;color:#fff;margin-bottom:10px}
+.cta-sec p{font-size:16px;color:rgba(255,255,255,0.78);margin-bottom:28px}
+.cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:480px;margin:0 auto}
+.cta-row input{flex:1;min-width:200px;padding:13px 16px;border-radius:8px;border:none;font-size:14px;outline:none}
+.cta-row button{background:#fff;color:#0C447C;padding:13px 24px;border-radius:8px;border:none;font-size:14px;font-weight:600;cursor:pointer}
+footer{padding:24px 40px;border-top:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+footer .fl{font-size:15px;font-weight:600;color:#0C447C}
+footer .fr{font-size:13px;color:#999}
+@media(max-width:680px){
+  .journey-grid,.why-grid{grid-template-columns:1fr}
+  .detail.open{grid-template-columns:1fr}
+  .stats{flex-wrap:wrap}.stat{border-right:none;border-bottom:1px solid #e5e7eb;padding:20px 32px}
+  .hero h1{font-size:32px}
+  nav{padding:14px 20px}.sec{padding:48px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <span><svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg></span>
+    Nexura Insurance
+  </div>
+  <div class="nav-links">
+    <a href="#">Journey</a>
+    <a href="#">Services</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </div>
+  <button class="nav-btn">Request Demo</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">AI-Powered Insurance Platform</div>
+  <h1>Insurance, <em>reimagined</em><br>with AI at every step</h1>
+  <p>From first lead to renewal — our end-to-end platform streamlines every stage of the insurance lifecycle with speed, accuracy, and confidence.</p>
+  <div class="hero-btns">
+    <button class="btn-w">Request a Demo</button>
+    <button class="btn-o">Explore the Journey</button>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n">78%</div><div class="stat-l">Average AI automation</div></div>
+  <div class="stat"><div class="stat-n">71</div><div class="stat-l">AI touchpoints across lifecycle</div></div>
+  <div class="stat"><div class="stat-n">9</div><div class="stat-l">Fully integrated stages</div></div>
+  <div class="stat"><div class="stat-n">3x</div><div class="stat-l">Faster policy processing</div></div>
+</div>
+
+<div class="sec">
+  <div class="sec-tag">The Journey</div>
+  <div class="sec-title">Every stage. Fully automated.</div>
+  <div class="sec-sub">Click any stage below to explore what our AI does, watch a short walkthrough, and see live performance metrics.</div>
+  <div class="journey-grid" id="jg"></div>
+  <div class="detail" id="dp"></div>
+</div>
+
+<div style="background:#F8FAFC;padding:1px 0">
+<div class="sec">
+  <div class="sec-tag">Why Nexura</div>
+  <div class="sec-title">Built for modern insurers</div>
+  <div class="sec-sub">Our platform doesn't just digitize — it transforms the way insurance works from the inside out.</div>
+  <div class="why-grid">
+    <div class="wcard">
+      <div class="wicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <h3>Speed at scale</h3>
+      <p>Automate repetitive tasks across quoting, binding, and issuance — cutting turnaround from days to minutes.</p>
+    </div>
+    <div class="wcard">
+      <div class="wicon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <h3>Intelligent decisioning</h3>
+      <p>AI models trained on insurance-specific data surface risks, flag anomalies, and recommend actions in real time.</p>
+    </div>
+    <div class="wcard">
+      <div class="wicon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h3>Client-first experience</h3>
+      <p>Seamless onboarding, proactive servicing, and timely renewal nudges keep clients engaged and retained.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="cta-sec">
+  <h2>Ready to transform your pipeline?</h2>
+  <p>Join insurers already running on Nexura's AI-powered lifecycle platform.</p>
+  <div class="cta-row">
+    <input type="email" placeholder="Enter your work email"/>
+    <button>Get Started</button>
+  </div>
+</div>
+
+<footer>
+  <div class="fl">Nexura Insurance</div>
+  <div class="fr">© 2026 Nexura Insurance. All rights reserved.</div>
+</footer>
+
+<script>
+var stages=[
+  {n:1,t:"Lead Generation & Prospecting",p:80,ai:6,d:"AI identifies and scores high-potential leads from CRM, web, referrals, and broker networks — prioritizing outreach intelligently.",f:["Predictive lead scoring","Multi-channel data ingestion","Automated outreach sequencing","Pipeline health dashboard"],k:[{v:"80%",l:"Automation"},{v:"6 AI",l:"Models"},{v:"2.4x",l:"Lead quality"}]},
+  {n:2,t:"Intake & Application",p:96,ai:7,d:"Digital intake with smart pre-fill, OCR document parsing, and real-time validation removes friction and cuts manual data entry by 90%.",f:["OCR-powered document parsing","Smart form pre-fill","Real-time validation","Compliance flag detection"],k:[{v:"96%",l:"Automation"},{v:"7 AI",l:"Models"},{v:"90%",l:"Less manual entry"}]},
+  {n:3,t:"Quoting & Market Analysis",p:86,ai:6,d:"AI compares rates across carriers in real time, applies risk models, and generates competitive compliant quotes for each client profile.",f:["Real-time carrier comparison","Dynamic risk adjustment","Regulatory compliance checks","Quote versioning"],k:[{v:"86%",l:"Automation"},{v:"6 AI",l:"Models"},{v:"5 min",l:"Quote time"}]},
+  {n:4,t:"Proposal Preparation",p:81,ai:7,d:"Automated proposal generation with dynamic content blocks, personalised coverage summaries, and branded PDF output — ready in seconds.",f:["Template-driven generation","Personalised coverage summary","Branded PDF export","e-Signature ready"],k:[{v:"81%",l:"Automation"},{v:"7 AI",l:"Models"},{v:"8x",l:"Faster"}]},
+  {n:5,t:"Binding",p:67,ai:7,d:"Intelligent binding workflows route approvals by risk level, flag edge cases for underwriter review, and confirm coverage instantly.",f:["Risk-tiered routing","Underwriter assist alerts","Instant confirmation","Audit trail generation"],k:[{v:"67%",l:"Automation"},{v:"7 AI",l:"Models"},{v:"<1hr",l:"Bind time"}]},
+  {n:6,t:"Policy Issuance",p:64,ai:8,d:"Auto-generate policy documents, schedule delivery, trigger payment workflows, and update all downstream systems with zero manual handoffs.",f:["Auto policy generation","Payment workflow trigger","System sync (CRM/ERP)","Digital delivery"],k:[{v:"64%",l:"Automation"},{v:"8 AI",l:"Models"},{v:"0",l:"Manual handoffs"}]},
+  {n:7,t:"Client Onboarding",p:77,ai:8,d:"Personalised onboarding journeys with welcome communications, policy walkthroughs, and proactive support touchpoints from day one.",f:["Automated welcome sequence","Policy explanation bot","Document portal access","NPS survey automation"],k:[{v:"77%",l:"Automation"},{v:"8 AI",l:"Models"},{v:"94%",l:"Satisfaction"}]},
+  {n:8,t:"Mid-Term Servicing",p:71,ai:12,d:"Handle endorsements, claims FNOL, coverage queries, and policy changes through AI-assisted workflows with 12 active models in parallel.",f:["Endorsement automation","FNOL triage","Coverage query resolution","Change request routing"],k:[{v:"71%",l:"Automation"},{v:"12 AI",l:"Models"},{v:"<4hr",l:"Resolution"}]},
+  {n:9,t:"Renewal",p:76,ai:11,d:"Predictive renewal scoring, automated re-quoting, and personalised retention campaigns ensure clients stay before they think of leaving.",f:["Churn prediction model","Auto re-quote engine","Personalised retention offers","Renewal confirmation flow"],k:[{v:"76%",l:"Automation"},{v:"11 AI",l:"Models"},{v:"88%",l:"Retention"}]}
+];
+
+var active=null;
+var jg=document.getElementById('jg');
+var dp=document.getElementById('dp');
+
+stages.forEach(function(s,i){
+  var c=document.createElement('div');
+  c.className='scard';
+  c.id='c'+i;
+  c.innerHTML='<div class="scard-num">Stage '+s.n+'</div><div class="scard-title">'+s.t+'</div><div class="bar-bg"><div class="bar-fg" style="width:'+s.p+'%"></div></div><div class="scard-foot"><span class="scard-pct">'+s.p+'%</span><span class="scard-ai">'+s.ai+' AI models</span></div><div class="ai-pill">&#9679; AI powered</div>';
+  c.onclick=function(){toggle(i,s)};
+  jg.appendChild(c);
+});
+
+function toggle(i,s){
+  if(active===i){
+    dp.className='detail';dp.innerHTML='';
+    document.getElementById('c'+i).classList.remove('active');
+    active=null;return;
+  }
+  if(active!==null) document.getElementById('c'+active).classList.remove('active');
+  active=i;
+  document.getElementById('c'+i).classList.add('active');
+  dp.className='detail open';
+  var khtml=s.k.map(function(k){return '<div class="kpi"><div class="kpi-v">'+k.v+'</div><div class="kpi-l">'+k.l+'</div></div>';}).join('');
+  var fhtml=s.f.map(function(f){return '<li>'+f+'</li>';}).join('');
+  dp.innerHTML='<div><div class="vbox"><div class="play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" fill="#fff"/></svg></div><div class="vtitle">'+s.t+'</div><div class="vsub">Watch stage walkthrough</div></div></div><div class="dinfo"><h3>'+s.t+'</h3><p>'+s.d+'</p><ul class="flist">'+fhtml+'</ul><div class="kpis">'+khtml+'</div></div>';
+  dp.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+</script>
+</body>
+</html>
